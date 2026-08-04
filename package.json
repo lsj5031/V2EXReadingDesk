@@ -1,0 +1,14 @@
+{
+  "name": "v2ex-reading-desk",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check v2ex-reading-desk.user.js && node --check preview/content.js",
+    "lint": "eslint v2ex-reading-desk.user.js",
+    "sync-preview": "node scripts/sync-preview.js"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0"
+  }
+}
