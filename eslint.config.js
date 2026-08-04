@@ -14,6 +14,7 @@ export default [
         HTMLElement: "readonly",
         Element: "readonly",
         MutationObserver: "readonly",
+        NodeFilter: "readonly",
         URL: "readonly",
         Date: "readonly",
         JSON: "readonly",

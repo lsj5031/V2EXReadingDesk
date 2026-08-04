@@ -2,11 +2,16 @@
   "manifest_version": 3,
   "name": "V2EX Reading Desk Preview",
   "version": "0.3.0",
-  "description": "Temporary local visual preview wrapper for V2EX Reading Desk.",
+  "description": "Local visual preview wrapper for V2EX Reading Desk.",
   "content_scripts": [
     {
-      "matches": ["https://www.v2ex.com/*", "https://v2ex.com/*"],
-      "js": ["content.js"],
+      "matches": [
+        "https://www.v2ex.com/*",
+        "https://v2ex.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ]

@@ -1,9 +1,9 @@
 // ==UserScript==
 // @name         V2EX Reading Desk
-// @namespace    https://github.com/freebuff/v2ex-reading-desk
+// @namespace    https://github.com/lsj5031/V2EXReadingDesk
 // @version      0.3.0
 // @description  A calmer V2EX reading layer with adjustable typography, topic navigation, local unread tracking, and reading progress.
-// @author       Freebuff
+// @author       lsj5031
 // @match        https://www.v2ex.com/*
 // @match        https://v2ex.com/*
 // @run-at       document-idle

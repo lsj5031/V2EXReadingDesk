@@ -31,7 +31,15 @@ The script is intentionally defensive around V2EX’s classic server-rendered DO
 
 ## Visual preview
 
-`preview/` is a temporary unpacked Chrome wrapper for repeatable local visual QA. `preview/content.js` is a synchronized copy of the userscript body; after source changes, run `npm run sync-preview`. It is not required for installation.
+`preview/` is an unpacked Chrome wrapper for repeatable local visual QA. `preview/content.js` is a synchronized copy of the userscript body; after source changes, run `npm run sync-preview`. It is not required for installation.
+
+## Development
+
+- `npm run check` — syntax-check the userscript and the preview copy.
+- `npm run lint` — run ESLint on the userscript.
+- `npm run sync-version` — copy the version from `package.json` into the userscript `@version` metadata and `preview/manifest.json` (run after bumping the version).
+- `npm run sync-preview` — copy the userscript body into `preview/content.js`.
+- `npm run sync` — run both sync scripts.
 
 ## Scope
 
