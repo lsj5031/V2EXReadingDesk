@@ -473,6 +473,13 @@
       body.${UI.focusClass} #Main { float: none !important; width: 100% !important; max-width: 900px !important; margin-right: auto !important; margin-left: auto !important; }
       body.${UI.focusClass} #Wrapper { max-width: 1100px !important; }
       body.${UI.topicClass} #Main .cell { padding-top: 16px; padding-bottom: 16px; }
+      ins.adsbygoogle,
+      iframe[id^="aswift_"],
+      iframe[id^="google_ads"],
+      #pro-campaign-container {
+        display: none !important;
+      }
+      #Main div:has(> ins.adsbygoogle) { display: none !important; }
       @media (max-width: 680px) {
         #${UI.toolbar} { align-items: stretch; gap: 8px; padding: 10px; }
         .${NS}-brand { width: 100%; margin-right: 0; }
@@ -911,9 +918,42 @@
     applyTextScale();
   }
 
+  const AD_INS = "ins.adsbygoogle";
+  const AD_FRAMES = 'iframe[id^="aswift_"], iframe[id^="google_ads"]';
+  const AD_CONTAINER = "#pro-campaign-container";
+
+  function isAdOnlyChild(element) {
+    if (element.matches(`script, ${AD_INS}, ${AD_FRAMES}`)) return true;
+    const label = `${element.className || ""} ${element.id || ""}`;
+    return /(^|[\s_-])(ad|ads|advert|sponsor)/i.test(label);
+  }
+
+  function removeAdSubtree(ad) {
+    let node = ad;
+    while (node.parentElement && !node.parentElement.matches("#Main, #Rightbar, body")) {
+      const parent = node.parentElement;
+      const hasRealContent = [...parent.children].some((child) => child !== node && !isAdOnlyChild(child));
+      if (hasRealContent) break;
+      node = parent;
+    }
+    node.remove();
+  }
+
+  function cleanAds() {
+    document.querySelectorAll(`${AD_INS}, ${AD_CONTAINER}`).forEach(removeAdSubtree);
+    document.querySelectorAll(AD_FRAMES).forEach((frame) => {
+      if (!frame.closest(AD_INS)) frame.remove();
+    });
+    for (const box of document.querySelectorAll("#Rightbar .box")) {
+      const header = box.querySelector(".cell_tab, .inner .fade, .cell .fade");
+      if (header && /广告|推广|赞助|sponsor|advert/i.test(text(header))) removeAdSubtree(box);
+    }
+  }
+
   function render() {
     if (pageKey() === lastUrl && document.readyState !== "loading") {
       ensureStyles();
+      cleanAds();
       ensureHome();
       ensureTopic();
       return;
@@ -925,6 +965,7 @@
     document.getElementById(UI.topicBar)?.remove();
     document.getElementById(UI.progress)?.remove();
     ensureStyles();
+    cleanAds();
     ensureHome();
     ensureTopic();
   }

@@ -7,6 +7,7 @@ A small, local-first userscript that makes V2EX easier to scan and read without 
 - **Topic search** — filter the current feed instantly with `/`.
 - **Read/unread markers** — mark topics locally from the feed or topic page; state is stored in this browser only.
 - **Unread/read filters** — quickly focus on topics you have not reviewed yet.
+- **Ad cleanup** — removes AdSense slots (including the in-article and in-reply wrappers) and V2EX's promoted-campaign box from `#Main` and `#Rightbar`, so reading flow is uninterrupted and no empty ad shells are left behind.
 - **Focus mode** — hide `#Rightbar` and widen the main column with `F` or the toolbar button.
 - **Reply hierarchy** — replies keep their chronological order, while leading `@username` or `回复 @username` references are connected to the matching earlier reply.
 - **Quote-aware reading** — detected quote blocks receive a clear visual treatment, and linked reply chips jump to the referenced comment and highlight it briefly.
@@ -27,7 +28,7 @@ The script has `@grant none`, makes no network requests, and stores topic keys p
 
 ## Compatibility
 
-The script is intentionally defensive around V2EX’s classic server-rendered DOM. It prefers stable structural hooks (`#Main`, `#Rightbar`, `.cell.item`, `.cell[id^="r_"]`, `.topic_content`, `.reply_content`, and `/member/<name>` links) and rescans after DOM changes/navigation so it remains useful if a page fragment is refreshed. `/` focuses the feed search, `F` toggles Focus mode, and `R` toggles read state on a topic page. Reply hierarchy is only inferred when a reply contains a leading `@username` or `回复 @username` reference that matches an earlier author; unreferenced replies remain chronological. Clearly quote-prefixed text and structured quote blocks receive quote styling. Browser shortcuts with Ctrl/Cmd/Alt are left untouched.
+The script is intentionally defensive around V2EX’s classic server-rendered DOM. It prefers stable structural hooks (`#Main`, `#Rightbar`, `.cell.item`, `.cell[id^="r_"]`, `.topic_content`, `.reply_content`, and `/member/<name>` links), removes known ad containers (`ins.adsbygoogle` subtrees and `#pro-campaign-container`), and rescans after DOM changes/navigation so it remains useful if a page fragment is refreshed. `/` focuses the feed search, `F` toggles Focus mode, and `R` toggles read state on a topic page. Reply hierarchy is only inferred when a reply contains a leading `@username` or `回复 @username` reference that matches an earlier author; unreferenced replies remain chronological. Clearly quote-prefixed text and structured quote blocks receive quote styling. Browser shortcuts with Ctrl/Cmd/Alt are left untouched.
 
 ## Visual preview
 
