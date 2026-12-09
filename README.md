@@ -30,9 +30,9 @@ The script has `@grant none`, makes no network requests, and stores topic keys p
 
 The script is intentionally defensive around V2EX’s classic server-rendered DOM. It prefers stable structural hooks (`#Main`, `#Rightbar`, `.cell.item`, `.cell[id^="r_"]`, `.topic_content`, `.reply_content`, and `/member/<name>` links), removes known ad containers (`ins.adsbygoogle` subtrees and `#pro-campaign-container`), and rescans after DOM changes/navigation so it remains useful if a page fragment is refreshed. `/` focuses the feed search, `F` toggles Focus mode, and `R` toggles read state on a topic page. Reply hierarchy is only inferred when a reply contains a leading `@username` or `回复 @username` reference that matches an earlier author; unreferenced replies remain chronological. Clearly quote-prefixed text and structured quote blocks receive quote styling. Browser shortcuts with Ctrl/Cmd/Alt are left untouched.
 
-## Visual preview
+## Preview harness
 
-`preview/` is an unpacked Chrome wrapper for repeatable local visual QA. `preview/content.js` is a synchronized copy of the userscript body; after source changes, run `npm run sync-preview`. It is not required for installation.
+`preview/` is an unpacked Chrome wrapper for repeatable local visual QA. It holds no screenshots. `preview/content.js` is a synchronized copy of the userscript body; after source changes, run `npm run sync-preview`. It is not required for installation.
 
 ## Development
 
@@ -45,3 +45,7 @@ The script is intentionally defensive around V2EX’s classic server-rendered DO
 ## Scope
 
 This is a client-side reading layer. It does not automate sign-in, votes, replies, check-ins, or any other account action.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
