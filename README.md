@@ -1,5 +1,9 @@
 # V2EX Reading Desk
 
+A local reading layer for V2EX: search the feed, mark what you have read, and read topics with less clutter. Everything stays in your browser.
+
+![The Reading Desk toolbar above the V2EX feed: topic search, unread markers and focus mode, with the ad slots removed](docs/feed.png)
+
 A small, local-first userscript that makes V2EX easier to scan and read without changing the site’s content or sending data anywhere.
 
 ## Features
